@@ -32,14 +32,14 @@ Le code utilise les chemins relatifs, GDAL/OGR, NumPy, SciPy et Matplotlib. Grai
 ## Sources
 | Donnée | Fournisseur / lien de téléchargement public | Type, SCR, résolution/échelle | Date / rôle |
 |---|---|---|---|
-| swissBOUNDARIES3D (sources_communes) | [swisstopo](https://www.swisstopo.admin.ch/fr/modele-du-territoire-swissboundaries3d) | vecteur polygones MN95 EPSG:2056 ; précision annoncée ±0,5 m | édition janvier 2026 ; date de téléchargement à compléter ; communes, aire |
-| swissTLM3D (source_arrets_tp) | [swisstopo](https://www.swisstopo.admin.ch/fr/modele-du-territoire-swisstlm3d) | vecteur points MN95 ; modèle à grande échelle | édition février 2026 ; date de téléchargement à compléter ; distances aux arrêts |
+| swissBOUNDARIES3D (sources_communes) | [swisstopo](https://www.swisstopo.admin.ch/fr/modele-du-territoire-swissboundaries3d) | vecteur polygones MN95 EPSG:2056 ; précision annoncée ±0,5 m | édition janvier 2026 ; téléchargement : 04.12.2026 (date de création du fichier original, communiquée par l’auteur) ; communes, aire |
+| swissTLM3D (source_arrets_tp) | [swisstopo](https://www.swisstopo.admin.ch/fr/modele-du-territoire-swisstlm3d) | vecteur points MN95 ; modèle à grande échelle | édition février 2026 ; téléchargement : 04.12.2026 (date de création du fichier original, communiquée par l’auteur) ; distances aux arrêts |
 | Population résidante permanente (source_population) | [OFS STAT-TAB](https://www.pxweb.bfs.admin.ch/pxweb/fr/px-x-0102010000_100/px-x-0102010000_100.px/) | table communale, pas de SCR | 2025 ; export 08.11.2026 selon le nom de fichier ; densité |
-| swissALTIRegio (altitudes_jura.tif) | [swisstopo](https://www.swisstopo.admin.ch/fr/modele-altimetrique-swissaltiregio) | raster MN95, maille 10 m, NF02 | édition/date à compléter ; altitude moyenne |
+| swissALTIRegio (altitudes_jura.tif) | [swisstopo](https://www.swisstopo.admin.ch/fr/modele-altimetrique-swissaltiregio) | raster MN95, maille 10 m, NF02 | édition à confirmer ; téléchargement : 04.12.2026 (date de création du fichier original, communiquée par l’auteur) ; altitude moyenne |
 
 Attribution : ©swisstopo (vecteurs), [conditions OGD](https://www.swisstopo.admin.ch/fr/conditions-utilisation-geodonnees-et-geoservices-gratuit) ; OFS STATPOP 2025, [OPEN-BY](https://statistik.admin.ch/fr/asset/36733991). Attribution détaillée swissALTIRegio à confirmer selon l'édition : Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY v1.1, INGV, https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung, www.geodaten.bayern.de; DGM1 Baden-Württemberg, LGL, www.lgl-bw.de, dl-de/by-2-0 (éditions dès 2025) ou EU-DEM, COPERNICUS EU & ESA (édition 2024) ; RGEAlti, IGN, https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour juillet 2023. Voir la page du produit pour la formulation selon l'édition.
 
-**Avant le rendu :** confirmer les dates de téléchargement, l'édition du raster et les URLs directes d'origine si le professeur les exige ; relancer sur la machine de rendu. L'étape IV (site web, mise en page finale et partage du ZIP selon les règles du cours) doit encore être vérifiée.
+**Avant le rendu :** confirmer l'édition du raster et les URLs directes d'origine si le professeur les exige ; relancer sur la machine de rendu. L'étape IV (site web, mise en page finale et partage du ZIP selon les règles du cours) doit encore être vérifiée.
 
 ## Étape IV : rapport et cartographie finale
 - `rapport_final.md` : texte à intégrer à la page projet du site web (4 sections, figures et annexe).
