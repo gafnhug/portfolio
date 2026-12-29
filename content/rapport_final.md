@@ -2,7 +2,7 @@
 
 **Hugo Gafner — Géoinformatique, projet individuel — 27 décembre 2026**
 
-**[Télécharger le projet complet (ZIP sur OneDrive)](https://unils-my.sharepoint.com/:u:/r/personal/hugo_gafner_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fhugo%5Fgafner%5Funil%5Fch%2FDocuments%2FGEO%5F3e%5Fbachelor%2Fgeoinfo%2Fgafner%5Fhugo%5Fprojet%2Ezip&parent=%2Fpersonal%2Fhugo%5Fgafner%5Funil%5Fch%2FDocuments%2FGEO%5F3e%5Fbachelor%2Fgeoinfo&share=cQrLCvOd%5F5dITaOsAukLQOejEgUDHlLDGKz%2DObXRk6YU3m0Vew)**
+[Télécharger le projet complet (ZIP sur OneDrive)](https://unils-my.sharepoint.com/:u:/r/personal/hugo_gafner_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fhugo%5Fgafner%5Funil%5Fch%2FDocuments%2FGEO%5F3e%5Fbachelor%2Fgeoinfo%2Fgafner%5Fhugo%5Fprojet%2Ezip&parent=%2Fpersonal%2Fhugo%5Fgafner%5Funil%5Fch%2FDocuments%2FGEO%5F3e%5Fbachelor%2Fgeoinfo&share=cQrLCvOd%5F5dITaOsAukLQOejEgUDHlLDGKz%2DObXRk6YU3m0Vew)
 
 ## 1. Contexte et objectifs
 
@@ -29,13 +29,13 @@ Deux régressions linéaires multiples sont ajustées par moindres carrés. Les 
 
 En moyenne, les centroïdes se situent à 667 m d'un arrêt de bus et à 3 386 m d'une gare. La distance observée au bus varie de 38 à 1 746 m et celle à la gare de 352 à 10 778 m. La carte des gares montre notamment des distances élevées à l'ouest de l'Ajoie, tandis que les distances aux bus présentent une répartition plus contrastée.
 
-| Métrique sur le test | Bus | Train |
+| Indicateur | Bus | Train |
 |---|---:|---:|
-| R² | −0,110 | 0,100 |
-| RMSE | 554 m | 2 390 m |
-| MAE | 505 m | 1 663 m |
-| RMSE référence | 532 m | 2 577 m |
-| Largeur moyenne IP à 95 % | 1 730 m | 10 178 m |
+| R² (test) | −0,110 | 0,100 |
+| RMSE (test) | 554 m | 2 390 m |
+| MAE (test) | 505 m | 1 663 m |
+| RMSE référence (test) | 532 m | 2 577 m |
+| Largeur moyenne IP à 95 % (51 communes) | 1 730 m | 10 178 m |
 
 Le modèle bus généralise moins bien que la référence ; le modèle train améliore légèrement cette dernière, mais conserve une faible capacité explicative. Les signes des coefficients de densité (−71 m et −1 131 m par 100 hab./km²) et d'altitude (+60 m et +177 m par 100 m) sont compatibles avec H1 et H2. En revanche, la distance au centre présente un coefficient négatif (−11 m et −182 m par km) dans les deux modèles, contrairement à H3. Ces associations conditionnelles ne permettent pas de démontrer un effet causal ni une significativité statistique.
 
@@ -48,18 +48,18 @@ Les résidus (observé − prédit) indiquent une sous-estimation de la distance
 ### Incertitudes
 
 - **Mesure :** les précisions nominales des sources sont indiquées dans le tableau ; la demi-diagonale d'un pixel de 10 m est de 7,1 m (incertitude de représentation horizontale de la maille, pas une erreur altimétrique). La population n'est pas une mesure spatiale ponctuelle. La localisation des habitants au sein des communes n'est pas connue. En remplaçant le centroïde par un point intérieur au polygone (test de sensibilité, pas une localisation résidentielle), les distances changent en valeur absolue de 152 m en médiane pour le bus et 110 m pour le train ; les maxima atteignent 1 147 m et 1 401 m.
-- **Estimation :** les IP à 95 % contiennent 10 des 11 observations test pour chacun des modèles ; leur largeur moyenne reste élevée. Une prédiction train négative à Delémont (−889 m) est physiquement impossible : c'est une limite du modèle linéaire, non corrigée après évaluation.
+- **Estimation :** les IP à 95 % contiennent 10 des 11 observations test pour chacun des modèles ; leur largeur moyenne sur les 51 communes reste élevée. Une prédiction train négative à Delémont (−889 m) est physiquement impossible : c'est une limite du modèle linéaire, non corrigée après évaluation.
 - **Visualisation :** les classes de distance observée et prédite ont une largeur de 300 m pour les bus et 2 000 m pour les trains. Une lecture au milieu de classe induit une perte maximale de précision de ±150 m et ±1 000 m, respectivement. Les valeurs continues restent disponibles dans la table.
 
 Les résultats suggèrent que les trois facteurs ne suffisent pas à expliquer correctement la proximité des transports publics. Après analyse, H3 gagnerait à être reformulée pour une étude ultérieure : la distance aux centres régionaux n'a pas nécessairement une relation monotone avec la proximité des arrêts. Une approche fondée sur les lieux de résidence, les réseaux routiers et la fréquence des dessertes pourrait améliorer la représentation de l'accessibilité. La petite taille du test et l'autocorrélation spatiale potentielle limitent également la portée des modèles et de leurs intervalles.
 
 ## 4. Données et métadonnées
 
-Le GeoPackage comprend les groupes source, temp, input et results dans QGIS. Les données, les métadonnées de couches, le tableau d'analyse, les résultats et le notebook maître sont documentés dans le dossier téléchargeable. Les noms de champs et les unités sont indiqués dans le notebook ; les sources et les conditions d'utilisation sont précisées dans le [README du projet](https://github.com/gafnhug/portfolio/blob/main/content/other/README_jura.md) et le fichier de métadonnées. Les chemins sont relatifs et un fichier d'environnement fixe les versions scientifiques. Ces éléments favorisent la recherche, l'accès, l'interopérabilité et la réutilisation des données (FAIR).
+Le GeoPackage comprend les groupes source, temp, input et results dans QGIS. Les données, les métadonnées de couches, le tableau d'analyse, les résultats et le notebook maître sont documentés dans le dossier téléchargeable. Les noms de champs et les unités sont indiqués dans le notebook ; les sources et les conditions d'utilisation sont précisées dans le [README du projet](other/README_jura.md) et le fichier de métadonnées. Les chemins sont relatifs et un fichier d'environnement fixe les versions scientifiques. Ces éléments favorisent la recherche, l'accès, l'interopérabilité et la réutilisation des données (FAIR).
 
-**[Télécharger le projet complet (.zip)](https://unils-my.sharepoint.com/:u:/r/personal/hugo_gafner_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fhugo%5Fgafner%5Funil%5Fch%2FDocuments%2FGEO%5F3e%5Fbachelor%2Fgeoinfo%2Fgafner%5Fhugo%5Fprojet%2Ezip&parent=%2Fpersonal%2Fhugo%5Fgafner%5Funil%5Fch%2FDocuments%2FGEO%5F3e%5Fbachelor%2Fgeoinfo&share=cQrLCvOd%5F5dITaOsAukLQOejEgUDHlLDGKz%2DObXRk6YU3m0Vew)**
+[Télécharger le projet complet (.zip)](https://unils-my.sharepoint.com/:u:/r/personal/hugo_gafner_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fhugo%5Fgafner%5Funil%5Fch%2FDocuments%2FGEO%5F3e%5Fbachelor%2Fgeoinfo%2Fgafner%5Fhugo%5Fprojet%2Ezip&parent=%2Fpersonal%2Fhugo%5Fgafner%5Funil%5Fch%2FDocuments%2FGEO%5F3e%5Fbachelor%2Fgeoinfo&share=cQrLCvOd%5F5dITaOsAukLQOejEgUDHlLDGKz%2DObXRk6YU3m0Vew)
 
-[Consulter le notebook maître](./mon_projet.ipynb) — [Métadonnées (CSV)](https://github.com/gafnhug/portfolio/blob/main/content/other/metadonnees_jura.csv)
+[Consulter le notebook maître](mon_projet.ipynb) — [Métadonnées (CSV)](other/metadonnees_jura.csv)
 
 ## Annexe — Chaîne de géotraitements
 
